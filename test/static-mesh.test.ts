@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { addName, build, className, parse, PackageError, path, writeProperties, type Package } from "@ritsuwastaken/upackage";
+import { addName, build, className, parse, PackageError, path, writeProperties, type Package } from "@l2ts/upackage";
 import { ObjectError, readStaticMesh, relocators, writeStaticMesh, type StaticMesh } from "../src/index.ts";
 
 test("refuses objects that aren't static meshes", () => {

@@ -1,5 +1,5 @@
-import { ArchiveError, Reader, Writer } from "@ritsuwastaken/farchive";
-import { className, path, readProperties, writeProperties, type ObjectRef, type Package, type Property } from "@ritsuwastaken/upackage";
+import { ArchiveError, Reader, Writer } from "@l2ts/farchive";
+import { className, path, readProperties, writeProperties, type ObjectRef, type Package, type Property } from "@l2ts/upackage";
 import { blockFormats, maxTextureHeader, mipTail, pixelFormats, textureCompressionVersion, textureFormats } from "./constants.ts";
 import { ObjectError } from "./error.ts";
 import type { Mip, Texture, TextureFormat } from "./types.ts";

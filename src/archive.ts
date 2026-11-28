@@ -1,5 +1,5 @@
-import type { Reader, Writer } from "@ritsuwastaken/farchive";
-import { addName, findName, nameOf, type Package, type Vector } from "@ritsuwastaken/upackage";
+import type { Reader, Writer } from "@l2ts/farchive";
+import { addName, findName, nameOf, type Package, type Vector } from "@l2ts/upackage";
 import type { Quat } from "./types.ts";
 
 export const readVector = (reader: Reader): Vector => ({ x: reader.f32(), y: reader.f32(), z: reader.f32() });

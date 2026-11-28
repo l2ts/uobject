@@ -1,21 +1,21 @@
-# @ritsuwastaken/uobject
+# @l2ts/uobject
 
 Read and write the native data of objects in Unreal Engine 1 and 2 packages: textures, sounds, static meshes, skeletal meshes and animations.
 
-Uses [@ritsuwastaken/upackage](https://github.com/ritsuwastaken/upackage).
+Uses [@l2ts/upackage](https://github.com/l2ts/upackage).
 
 ## Usage
 
 ```bash
-npm install @ritsuwastaken/uobject
+npm install @l2ts/uobject
 ```
 
 ### Textures
 
 ```ts
 import { readFile, writeFile } from "node:fs/promises";
-import { build, findExport, parse } from "@ritsuwastaken/upackage";
-import { decodeMip, encodeMip, mipmaps, readPalette, readTexture, relocators, writeTexture } from "@ritsuwastaken/uobject";
+import { build, findExport, parse } from "@l2ts/upackage";
+import { decodeMip, encodeMip, mipmaps, readPalette, readTexture, relocators, writeTexture } from "@l2ts/uobject";
 
 const pkg = parse(await readFile("Engine.utx"));
 const ref = findExport(pkg, "DefaultTexture");
@@ -33,8 +33,8 @@ await writeFile("Engine.utx", build(pkg, { relocators }));
 
 ```ts
 import { readFile, writeFile } from "node:fs/promises";
-import { build, findExport, parse } from "@ritsuwastaken/upackage";
-import { readSound, relocators, writeSound } from "@ritsuwastaken/uobject";
+import { build, findExport, parse } from "@l2ts/upackage";
+import { readSound, relocators, writeSound } from "@l2ts/uobject";
 
 const pkg = parse(await readFile("Sounds.uax"));
 const ref = findExport(pkg, "Step.Grass");
@@ -48,8 +48,8 @@ await writeFile("Sounds.uax", build(pkg, { relocators }));
 
 ```ts
 import { readFile, writeFile } from "node:fs/promises";
-import { build, className, parse } from "@ritsuwastaken/upackage";
-import { buildCollision, readMeshAnimation, readSkeletalMesh, readStaticMesh, relocators, writeMeshAnimation, writeSkeletalMesh, writeStaticMesh } from "@ritsuwastaken/uobject";
+import { build, className, parse } from "@l2ts/upackage";
+import { buildCollision, readMeshAnimation, readSkeletalMesh, readStaticMesh, relocators, writeMeshAnimation, writeSkeletalMesh, writeStaticMesh } from "@l2ts/uobject";
 
 const pkg = parse(await readFile("Characters.ukx"));
 for (const [i, entry] of pkg.exports.entries()) {

@@ -1,5 +1,5 @@
-import { ArchiveError, Reader, Writer } from "@ritsuwastaken/farchive";
-import { className, path, readProperties, writeProperties, type ObjectRef, type Package } from "@ritsuwastaken/upackage";
+import { ArchiveError, Reader, Writer } from "@l2ts/farchive";
+import { className, path, readProperties, writeProperties, type ObjectRef, type Package } from "@l2ts/upackage";
 import { readName, readQuat, readVector, writeArray, writeName, writeQuat, writeVector } from "./archive.ts";
 import { flexTracksSince, lineage2 } from "./constants.ts";
 import { ObjectError } from "./error.ts";

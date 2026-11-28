@@ -1,5 +1,5 @@
-import { Reader } from "@ritsuwastaken/farchive";
-import { className, path, readProperties, type ObjectRef, type Package } from "@ritsuwastaken/upackage";
+import { Reader } from "@l2ts/farchive";
+import { className, path, readProperties, type ObjectRef, type Package } from "@l2ts/upackage";
 import { opaque, paletteAlphaVersion } from "./constants.ts";
 import { ObjectError } from "./error.ts";
 

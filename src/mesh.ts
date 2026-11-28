@@ -1,5 +1,5 @@
-import { ArchiveError, Reader, Writer } from "@ritsuwastaken/farchive";
-import { className, path, readProperties, type ObjectRef, type Package, type Vector } from "@ritsuwastaken/upackage";
+import { ArchiveError, Reader, Writer } from "@l2ts/farchive";
+import { className, path, readProperties, type ObjectRef, type Package, type Vector } from "@l2ts/upackage";
 import { array, box, f32, i32, index, indexBuffer, lazy, name, quat, rotator, sphere, struct, tuple, u16, u32, u8, vector, type Codec, type Context, raw } from "./codec.ts";
 import { lineage2, lodMeshVersions, meshVersions } from "./constants.ts";
 import { ObjectError } from "./error.ts";

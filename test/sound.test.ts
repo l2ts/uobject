@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { addName, build, className, parse, path, writeProperties, type Package } from "@ritsuwastaken/upackage";
+import { addName, build, className, parse, path, writeProperties, type Package } from "@l2ts/upackage";
 import { ObjectError, readSound, relocators, writeSound } from "../src/index.ts";
 
 const sample = (): Package => {

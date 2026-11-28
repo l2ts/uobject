@@ -1,4 +1,4 @@
-import type { Relocator } from "@ritsuwastaken/upackage";
+import type { Relocator } from "@l2ts/upackage";
 import { relocateMeshAnimation } from "./animation.ts";
 import { relocateSkeletalMesh } from "./mesh.ts";
 import { relocateStaticMesh } from "./static-mesh.ts";

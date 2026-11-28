@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { Writer } from "@ritsuwastaken/farchive";
-import { addName, build, className, parse, path, writeProperties, type Package, type Property } from "@ritsuwastaken/upackage";
+import { Writer } from "@l2ts/farchive";
+import { addName, build, className, parse, path, writeProperties, type Package, type Property } from "@l2ts/upackage";
 import { decodeMip, encodeMip, mipmaps, mipSize, ObjectError, readPalette, readTexture, relocators, writeTexture, type Image } from "../src/index.ts";
 
 const sample = (): Package => {

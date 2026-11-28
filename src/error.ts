@@ -1,4 +1,4 @@
-import { PackageError } from "@ritsuwastaken/upackage";
+import { PackageError } from "@l2ts/upackage";
 
 export class ObjectError extends PackageError {
   constructor(message: string, offset = -1) {

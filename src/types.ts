@@ -1,4 +1,4 @@
-import type { ObjectRef, Rotator, Vector } from "@ritsuwastaken/upackage";
+import type { ObjectRef, Rotator, Vector } from "@l2ts/upackage";
 import type { textureFormats } from "./constants.ts";
 
 export type TextureFormat = (typeof textureFormats)[number];

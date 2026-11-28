@@ -1,5 +1,5 @@
-import { Reader, Writer } from "@ritsuwastaken/farchive";
-import { className, path, readProperties, type ObjectRef, type Package } from "@ritsuwastaken/upackage";
+import { Reader, Writer } from "@l2ts/farchive";
+import { className, path, readProperties, type ObjectRef, type Package } from "@l2ts/upackage";
 import { readName, writeName } from "./archive.ts";
 import { ObjectError } from "./error.ts";
 import type { Sound } from "./types.ts";

@@ -1,4 +1,4 @@
-import { path, type ObjectRef, type Package, type Relocator } from "@ritsuwastaken/upackage";
+import { path, type ObjectRef, type Package, type Relocator } from "@l2ts/upackage";
 import { ObjectError } from "./error.ts";
 
 export interface Offsets {

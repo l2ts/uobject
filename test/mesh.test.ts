@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { addName, build, className, parse, PackageError, path, type Package } from "@ritsuwastaken/upackage";
+import { addName, build, className, parse, PackageError, path, type Package } from "@l2ts/upackage";
 import { readMeshAnimation, readSkeletalMesh, relocators, writeMeshAnimation, writeSkeletalMesh } from "../src/index.ts";
 
 const sample = (version = 129, licensee = 0): Package => {

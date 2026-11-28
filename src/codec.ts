@@ -1,5 +1,5 @@
-import type { Reader, Writer } from "@ritsuwastaken/farchive";
-import type { Package, Rotator, Vector } from "@ritsuwastaken/upackage";
+import type { Reader, Writer } from "@l2ts/farchive";
+import type { Package, Rotator, Vector } from "@l2ts/upackage";
 import { readName, writeName } from "./archive.ts";
 import { ObjectError } from "./error.ts";
 import type { Box, Quat, Sphere, UV } from "./types.ts";

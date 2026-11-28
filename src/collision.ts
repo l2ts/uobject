@@ -1,4 +1,4 @@
-import type { Package, Vector } from "@ritsuwastaken/upackage";
+import type { Package, Vector } from "@l2ts/upackage";
 import { staticMeshVersions } from "./constants.ts";
 import { ObjectError } from "./error.ts";
 import type { Box, CollisionNode, CollisionTriangle, StaticMesh } from "./types.ts";

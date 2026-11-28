@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addName, build, parse, writeProperties, type Package, type Vector } from "@ritsuwastaken/upackage";
+import { addName, build, parse, writeProperties, type Package, type Vector } from "@l2ts/upackage";
 import { buildCollision, ObjectError, readStaticMesh, relocators, writeStaticMesh, type CollisionTriangle, type StaticMesh } from "../src/index.ts";
 
 const fixture = (version = 129, alternate = false) => {
