@@ -1,10 +1,29 @@
 import { ArchiveError, Reader, Writer } from "@l2ts/farchive";
-import { className, path, readProperties, type ObjectRef, type Package } from "@l2ts/upackage";
+import { className, objectProperties, path, readProperties, type ObjectRef, type Package } from "@l2ts/upackage";
 import { array, box, bytes, i32, index, lazy, sphere, struct, tuple, u16, u32, uv, vector, type Codec, type Context } from "./codec.ts";
 import { lineage2StaticMeshExtras, lineage2StaticMeshTails, staticMeshVersions } from "./constants.ts";
 import { ObjectError } from "./error.ts";
 import type { CollisionNode, CollisionTriangle, StaticMesh, StaticMeshSection, StaticMeshTriangle, UV, UVStream } from "./types.ts";
 import { relocateWith, type Offsets } from "./walk.ts";
+
+export function readStaticMeshMaterials(pkg: Package, ref: ObjectRef): (ObjectRef | null)[] {
+  if (ref <= 0 || className(pkg, ref) !== "StaticMesh") throw new ObjectError("Expected a local static mesh");
+  const data = objectProperties(pkg, ref).properties.find(({ name }) => name === "Materials")?.value;
+  if (data === undefined) return [];
+  if (!(data instanceof Uint8Array)) throw new ObjectError("Invalid static mesh materials");
+  const reader = new Reader(data);
+  const count = reader.index();
+  if (count < 0 || count > reader.remaining) throw new ObjectError(`Invalid material count: ${count}`);
+  const materials: (ObjectRef | null)[] = [];
+  for (let slot = 0; slot < count; slot++) {
+    const { properties, end } = readProperties(pkg, data, reader.offset);
+    reader.seek(end);
+    const material = properties.find(({ name, type }) => name === "Material" && type === "object");
+    materials.push(material?.type === "object" ? material.value || null : null);
+  }
+  if (!reader.atEnd) throw new ObjectError("Unexpected data after static mesh materials");
+  return materials;
+}
 
 interface Layout {
   alternate: boolean;

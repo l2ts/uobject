@@ -10,6 +10,7 @@ export { readSkeletalMesh, relocateSkeletalMesh, writeSkeletalMesh } from "./mes
 export { readPalette } from "./palette.ts";
 export { relocators } from "./relocators.ts";
 export { readSound, writeSound } from "./sound.ts";
-export { readStaticMesh, relocateStaticMesh, writeStaticMesh } from "./static-mesh.ts";
-export { mipSize, readTexture, writeTexture } from "./texture.ts";
+export { mergeSkeletalMeshParts, type SkeletalMeshPart } from "./skin.ts";
+export { readStaticMesh, readStaticMeshMaterials, relocateStaticMesh, writeStaticMesh } from "./static-mesh.ts";
+export { mipSize, readTexture, readTextureAnimation, writeTexture, type TextureAnimation } from "./texture.ts";
 export type { AnimBone, AnimNotify, AnimSequence, AnimTrack, Box, CollisionNode, CollisionTriangle, Coords, Image, Impostor, Influence, LodModel, MeshAnimation, MeshBone, MeshFace, MeshSection, MeshWedge, Mip, Motion, Quat, RawFace, SkeletalMesh, SkinnedWedge, SkinPoint, SkinVertex, Sound, Sphere, StaticMesh, StaticMeshSection, StaticMeshTriangle, StaticMeshVertex, Texture, TextureFormat, UV, UVStream } from "./types.ts";

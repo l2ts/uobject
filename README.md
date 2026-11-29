@@ -77,6 +77,12 @@ await writeFile("Characters.ukx", build(pkg, { relocators }));
 
 Textures, sounds and meshes store absolute file offsets, so always build with `relocators`. For an export you add yourself, set its `offset` to 0 before writing its data.
 
+`readStaticMeshMaterials(pkg, ref)` reads the declared material slots, preserving
+import refs and empty slots (`null`).
+
+`mergeSkeletalMeshParts([{ mesh: body }, { mesh: attachment, material: 2 }])`
+combines raw geometry and weights for parts with an index-aligned skeleton.
+
 ### Static mesh collision
 
 ```ts
