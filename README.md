@@ -1,6 +1,7 @@
 # @l2ts/uobject
 
-Read and write the native data of objects in Unreal Engine 1 and 2 packages: textures, sounds, static meshes, skeletal meshes and animations.
+Read and write textures, sounds, static meshes, skeletal meshes and animations in
+Unreal Engine 1 and 2 packages.
 
 Uses [@l2ts/upackage](https://github.com/l2ts/upackage).
 
@@ -82,4 +83,21 @@ Textures, sounds and meshes store absolute file offsets, so always build with `r
 mesh.collision = buildCollision(pkg, mesh, { materials: [true, false] });
 
 mesh.collision = buildCollision(pkg, mesh, { triangles: mesh.collision.triangles });
+```
+
+### BSP geometry
+
+`readBspModel(pkg, ref)` reads a `Model`'s bounds, vectors, points, nodes, surfaces
+and vertex pool. Supported version/licensee pairs are 117/0 and 123/18.
+
+### Material graphs
+
+```ts
+import { readFile } from "node:fs/promises";
+import { findExport, parse } from "@l2ts/upackage";
+import { readMaterialGraph } from "@l2ts/uobject";
+
+const pkg = parse(await readFile("Materials.utx"));
+const graph = await readMaterialGraph(pkg, findExport(pkg, "Surface"));
+const material = graph.nodes[graph.root];
 ```
