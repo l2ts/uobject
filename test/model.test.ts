@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ArchiveError, Writer } from "@l2ts/farchive";
-import { ObjectError, readBspModel } from "../src/index.ts";
+import { bspZoneAt, ObjectError, readBspModel, type BspZoneNode } from "../src/index.ts";
 import { addObject, samplePackage } from "./package.ts";
 
 const fixture = (options: { firstPoint?: number; pointCount?: number } = {}) => {
@@ -102,4 +102,18 @@ test("rejects invalid counts and live point references", () => {
   assert.throws(() => readBspModel(badCount.pkg, badCount.ref), /Invalid model array length/);
   const badPoint = fixture({ firstPoint: 55 });
   assert.throws(() => readBspModel(badPoint.pkg, badPoint.ref), /missing point 55/);
+});
+
+test("finds the terminal zone using Unreal plane distances and side ordering", () => {
+  const nodes: BspZoneNode[] = [
+    { plane: [1, 0, 0, 10], back: -1, front: 1, zones: [0, 1] },
+    { plane: [0, 0, 1, 20], back: -1, front: -1, zones: [2, 3] },
+  ];
+  assert.equal(bspZoneAt(nodes, { x: 9, y: 0, z: 25 }), 0);
+  assert.equal(bspZoneAt(nodes, { x: 10, y: 0, z: 19 }), 2);
+  assert.equal(bspZoneAt(nodes, { x: 10, y: 0, z: 20 }), 3);
+  assert.equal(bspZoneAt(nodes, { x: NaN, y: 0, z: 20 }), undefined);
+  assert.equal(bspZoneAt([], { x: 10, y: 0, z: 20 }), undefined);
+  assert.equal(bspZoneAt([nodes[0]], { x: 10, y: 0, z: 20 }), undefined);
+  assert.equal(bspZoneAt([{ ...nodes[0], front: 0 }], { x: 10, y: 0, z: 20 }), undefined);
 });

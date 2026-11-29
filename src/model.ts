@@ -38,6 +38,22 @@ export interface BspSurface {
   lightMapScale: number;
 }
 
+export type BspZoneNode = Pick<BspNode, "plane" | "front" | "back" | "zones">;
+
+export function bspZoneAt(nodes: readonly BspZoneNode[], { x, y, z }: Vector): number | undefined {
+  if (![x, y, z].every(Number.isFinite)) return undefined;
+  let index = 0;
+  for (let depth = 0; depth < nodes.length; depth++) {
+    const node = nodes[index];
+    if (!node) return undefined;
+    const [nx, ny, nz, w] = node.plane;
+    const front = nx * x + ny * y + nz * z >= w;
+    index = front ? node.front : node.back;
+    if (index < 0) return node.zones[front ? 1 : 0];
+  }
+  return undefined;
+}
+
 export interface BspModel {
   bounds: Box;
   sphere: Sphere;

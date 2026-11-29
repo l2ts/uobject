@@ -1,6 +1,6 @@
 export { readMeshAnimation, relocateMeshAnimation, writeMeshAnimation } from "./animation.ts";
 export { buildCollision, type CollisionOptions } from "./collision.ts";
-export { readBspModel, type BspModel, type BspNode, type BspSurface } from "./model.ts";
+export { bspZoneAt, readBspModel, type BspModel, type BspNode, type BspSurface, type BspZoneNode } from "./model.ts";
 export { readMaterialGraph, type MaterialAsset, type MaterialNode, type MaterialGraph, type MaterialGraphOptions } from "./material.ts";
 export { blockFormats, pixelFormats, textureFormats } from "./constants.ts";
 export { decodeMip } from "./decode.ts";

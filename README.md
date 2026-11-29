@@ -90,6 +90,11 @@ mesh.collision = buildCollision(pkg, mesh, { triangles: mesh.collision.triangles
 `readBspModel(pkg, ref)` reads a `Model`'s bounds, vectors, points, nodes, surfaces
 and vertex pool. Supported version/licensee pairs are 117/0 and 123/18.
 
+`bspZoneAt(model.nodes, point)` finds the zone at an `{ x, y, z }` point in the
+nodes' coordinate space (Unreal coordinates for decoded models). It accepts
+compact nodes with only `plane`, `front`, `back`, and `zones`, and returns
+`undefined` if traversal cannot reach a terminal side.
+
 ### Material graphs
 
 ```ts
